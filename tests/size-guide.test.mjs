@@ -1,0 +1,21 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+import {pathToFileURL} from 'node:url';
+const root=process.argv[2]??process.cwd();
+const html=fs.readFileSync(path.join(root,'guides/first-tattoo-size.html'),'utf8');
+const {guidesBySlug}=await import(pathToFileURL(path.join(root,'guide-catalog.mjs')));
+const guide=guidesBySlug['first-tattoo-size'];
+assert.equal((html.match(/data-use-guide-prompt/g)||[]).length,3,'Three actionable size directions');
+assert.deepEqual([...html.matchAll(/data-use-guide-prompt[^>]+data-size="([^"]+)"/g)].map(m=>m[1]),['Small','Medium','Large']);
+assert.equal((html.match(/<h1>/g)||[]).length,1);
+assert.ok(html.includes(guide.title)&&html.includes(guide.headline));
+for(const prompt of guide.prompts)assert.ok(html.includes(prompt));
+const images=[...html.matchAll(/<img[^>]+src="([^"]+)"/g)].map(m=>m[1]);
+assert.ok(images.length>=2,'Visual comparisons');
+for(const src of images){assert.ok(fs.existsSync(path.join(root,'public',src)));assert.equal(fs.readFileSync(path.join(root,'public',src),'utf8'),fs.readFileSync(path.join(root,src),'utf8'));}
+assert.match(html,/not (?:shown |displayed )?at actual size/i);
+assert.match(html,/1 inch = 2\.54 cm/);
+for(const [cm,inch] of [[2.5,'0.98'],[5,'1.97'],[7.5,'2.95'],[10,'3.94']])assert.ok(html.includes(`<td>${cm}</td><td>${inch}</td>`));
+assert.doesNotMatch(html,/<a[^>]+href="\/guides\/first-tattoo-size"/);
+console.log('Size guide comparisons, unit conversions, metadata and prefill contracts passed');

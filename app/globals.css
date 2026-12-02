@@ -3564,3 +3564,27 @@ textarea {
 }
 #small-first-tattoo-guide .guide-case-figure img { height: auto; }
 #small-first-tattoo-guide .guide-content-card { font-family: inherit; }
+
+/* Size guide: scoped comparison layout, not a physical scale template. */
+#first-tattoo-size-guide { padding-top: clamp(28px, 4vw, 48px); }
+#first-tattoo-size-guide h1 { max-width: 24ch; font-size: clamp(34px, 4.2vw, 58px); line-height: 1.08; text-transform: none; }
+#first-tattoo-size-guide .guide-content-card { font-family: inherit; }
+#first-tattoo-size-guide p, #first-tattoo-size-guide ol { color: #424245; line-height: 1.65; }
+#first-tattoo-size-guide ol { padding-left: 24px; }
+#first-tattoo-size-guide ol li + li { margin-top: 10px; }
+#first-tattoo-size-guide .size-comparison-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 24px 0; }
+#first-tattoo-size-guide .size-detail-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 24px 0; }
+#first-tattoo-size-guide figure { margin: 0; min-width: 0; padding: 12px; border: 1px solid #e8e8ed; border-radius: 16px; }
+#first-tattoo-size-guide figure img { display: block; width: 100%; height: auto; }
+#first-tattoo-size-guide figcaption { font-size: 14px; line-height: 1.5; color: #424245; }
+#first-tattoo-size-guide .size-table-wrap { overflow-x: auto; }
+#first-tattoo-size-guide .size-unit-table { width: 100%; border-collapse: collapse; text-align: left; }
+#first-tattoo-size-guide .size-unit-table caption { text-align: left; font-size: 14px; padding: 12px 0; }
+#first-tattoo-size-guide .size-unit-table th, #first-tattoo-size-guide .size-unit-table td { padding: 14px 10px; border-bottom: 1px solid #e8e8ed; }
+#first-tattoo-size-guide .guide-prompt-card p { font-size: 16px; }
+@media (max-width: 720px) {
+  #first-tattoo-size-guide .size-comparison-grid, #first-tattoo-size-guide .size-detail-grid { grid-template-columns: 1fr; }
+}
+
+#first-tattoo-size-guide .guide-content-card ol li { padding-left: 0; }
+#first-tattoo-size-guide .guide-content-card ol li::before { content: none; }

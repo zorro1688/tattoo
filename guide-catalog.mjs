@@ -53,15 +53,16 @@ const guides = [
   },
   {
     slug: "first-tattoo-size",
-    title: "First Tattoo Size: Choosing a Design That Reads Well | InkFirst",
-    headline: "First Tattoo Size: Choosing a Design That Reads Well",
-    description: "Plan first tattoo size around readable detail, placement area, visibility, and future design flexibility.",
+    title: "First Tattoo Size Guide: Compare Scale and Detail | InkFirst",
+    headline: "First Tattoo Size: Compare Scale, Detail and Placement",
+    description: "Compare first tattoo size in cm and inches, see one design at different scales, and explore how detail and placement affect your reference.",
     primaryKeyword: "first tattoo size",
     prompts: [
-      "Fine Line first tattoo size reference with readable botanical detail at a moderate scale, creative reference material",
-      "Minimalist first tattoo size reference with a simple symbol sized for distance visibility, creative reference material",
-      "Geometric first tattoo size reference with balanced clear shapes, creative reference material"
-    ]
+      "one single leaf with a clear outer silhouette and one central vein, compact simple composition, black outline on white background",
+      "one open botanical sprig with three separated leaves, generous space between lines, black linework on white background",
+      "one balanced geometric composition with two offset open circles and a single broad arc, generous negative space, black outline on white background"
+]
+
   }
 ];
 

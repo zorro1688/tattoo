@@ -95,7 +95,7 @@ for (const [slug, keyword] of required) {
   assert.doesNotMatch(html, /tattoo-pink\.vercel\.app/);
   assert.match(html, /<link rel="stylesheet" href="\/styles\.css">/);
   assert.match(html, /<body class="guide-body">/);
-  assert.match(html, /<main class="guide-page"(?: id="small-first-tattoo-guide")?>/);
+  assert.match(html, /<main class="guide-page"(?: id="(?:small-first-tattoo|first-tattoo-size)-guide")?>/);
   assert.match(html, new RegExp(`<h1>[^<]*${escapeRegExp(keyword)}[^<]*</h1>`, "i"));
   assert.equal((html.match(/<h1\b/gi) ?? []).length, 1);
   assert.equal((html.match(/data-guide-prompt-value/g) ?? []).length, expectedPromptCount);
