@@ -25,15 +25,19 @@ const guides = [
   },
   {
     slug: "small-first-tattoo-ideas",
-    title: "Small First Tattoo Ideas That Stay Personal | InkFirst",
-    headline: "Small First Tattoo Ideas That Stay Personal",
-    description: "Find small first tattoo ideas with clear, personal starting points that can be discussed with a qualified tattoo artist.",
+    title: "Small First Tattoo Ideas: Simple, Meaningful Designs | InkFirst",
+    headline: "Small First Tattoo Ideas: 6 Simple Designs to Make Your Own",
+    description: "Compare six small first tattoo ideas, see which details to simplify, and personalize a design before creating a reference for your tattoo artist.",
     primaryKeyword: "small first tattoo ideas",
     prompts: [
-      "Fine Line small first tattoo ideas with a tiny botanical, crisp restrained linework, creative reference material",
-      "Minimalist small first tattoo ideas with a single-line symbol, compact clean composition, creative reference material",
-      "Geometric small first tattoo ideas with a compact abstract mark, precise simple forms, creative reference material"
-    ]
+      "one single oval leaf on a short curved stem with one central vein, simple black outline, white background",
+      "one five-point star with a clean open center, black outline only, white background",
+      "one simple ocean wave drawn with a clean continuous black line, no scenery, white background",
+      "one simple mountain outline with two peaks, no shading or surrounding scenery, black line on white background",
+      "one small open heart outline with a deliberate gap at its lower point, black outline on white background",
+      "two simple offset overlapping circles with open white interiors, black outlines only, no dots or lettering, white background"
+]
+
   },
   {
     slug: "first-tattoo-placement",

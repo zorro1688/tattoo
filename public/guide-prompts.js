@@ -1,10 +1,11 @@
 (function enableGuidePromptCopying() {
+  const guideSlug = window.location.pathname.match(/^\/guides\/(first-tattoo-ideas|small-first-tattoo-ideas|first-tattoo-placement|first-tattoo-size)\/?$/)?.[1] ?? "";
   const defaultLabel = "Copy prompt";
 
   function emitGuideEvent(name, card) {
     window.dispatchEvent(new CustomEvent(name, {
       detail: {
-        guide: "first-tattoo-ideas",
+        guide: guideSlug,
         caseId: card?.dataset.guideCase ?? ""
       }
     }));
@@ -18,7 +19,7 @@
       const promptField = card?.querySelector("[data-guide-prompt-value]");
       const params = new URLSearchParams({
         source: "guide",
-        guide: "first-tattoo-ideas",
+        guide: guideSlug,
         case: card?.dataset.guideCase ?? "",
         idea: promptField?.value.trim() ?? "",
         style: generatorLink.dataset.style ?? "",
